@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TORI — Past Chats</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#f5f5f3;color:#0a0a0a;font-family:'orbitron',sans-serif;min-height:100vh}
+nav{height:52px;background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:100}
+.logo{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:#0a0a0a;letter-spacing:.06em;cursor:pointer}
+.nav-links{display:flex;gap:24px}
+.nl{font-size:12px;color:#888;cursor:pointer;font-weight:500;text-decoration:none;transition:color .2s}
+.nl:hover,.nl.on{color:#0a0a0a}
+.wallet-badge{font-family:'DM Mono',monospace;font-size:11px;color:#888;background:#f5f5f3;border:1px solid #eee;padding:5px 12px;border-radius:20px}
+
+/* PAGE HEADER */
+.page-header{background:#fff;border-bottom:1px solid #eee;padding:40px 48px 32px}
+.page-tag{font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.14em;margin-bottom:10px}
+.page-title{font-family:'Orbitron',sans-serif;font-size:clamp(24px,4vw,40px);font-weight:900;color:#0a0a0a;margin-bottom:10px;letter-spacing:.02em}
+.page-sub{font-size:14px;color:#888;max-width:520px;line-height:1.7}
+.page-sub em{color:#0a0a0a;font-style:normal;font-weight:600}
+.tori-note{margin-top:16px;background:#f5f5f3;border-left:3px solid #0a0a0a;padding:12px 16px;border-radius:0 8px 8px 0;display:inline-block}
+.tori-note p{font-size:12px;color:#888;font-style:italic;line-height:1.6}
+.tori-note span{font-size:10px;color:#bbb;display:block;margin-top:4px;font-family:'DM Mono',monospace}
+
+/* STATS BAR */
+.stats-bar{background:#0a0a0a;padding:16px 48px;display:flex;gap:48px;align-items:center}
+.sb-item{text-align:center}
+.sb-num{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:#fff;line-height:1}
+.sb-label{font-size:10px;color:#444;margin-top:2px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+
+/* MAIN CONTENT */
+.main{padding:40px 48px;max-width:1100px;margin:0 auto}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:80px 40px;background:#fff;border:1px solid #eee;border-radius:16px;margin-bottom:24px}
+.empty-icon{font-size:48px;display:block;margin-bottom:20px;opacity:.3}
+.empty-title{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;color:#0a0a0a;margin-bottom:10px}
+.empty-sub{font-size:14px;color:#888;line-height:1.7;max-width:440px;margin:0 auto 20px}
+.empty-tori{font-size:13px;color:#bbb;font-style:italic;background:#f5f5f3;padding:16px 20px;border-radius:10px;max-width:440px;margin:0 auto}
+
+/* CHAT CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.chat-card{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;cursor:pointer;transition:all .2s;position:relative}
+.chat-card:hover{border-color:#0a0a0a;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.card-header{padding:20px 20px 0}
+.card-round{font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.card-name{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:#0a0a0a;line-height:1.3;margin-bottom:12px}
+.card-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.meta-badge{font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;background:#f5f5f3;color:#888;font-family:'DM Mono',monospace}
+.meta-badge.winner{background:#0a0a0a;color:#fff}
+.card-preview{padding:0 20px;margin-bottom:16px}
+.preview-msg{background:#f5f5f3;border-radius:8px;padding:10px 12px;margin-bottom:6px}
+.preview-label{font-size:9px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;font-family:'DM Mono',monospace}
+.preview-text{font-size:12px;color:#0a0a0a;line-height:1.5;font-style:italic}
+.preview-tori{background:#0a0a0a;border-radius:8px;padding:10px 12px}
+.preview-tori .preview-label{color:#666}
+.preview-tori .preview-text{color:#fff;font-style:normal}
+.card-footer{padding:14px 20px;border-top:1px solid #f5f5f3;display:flex;align-items:center;justify-content:space-between}
+.card-prize{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;color:#0a0a0a}
+.card-prize-label{font-size:9px;color:#bbb;font-family:'DM Mono',monospace}
+.card-view{font-size:11px;font-weight:600;color:#888;display:flex;align-items:center;gap:4px;transition:color .2s}
+.chat-card:hover .card-view{color:#0a0a0a}
+
+/* MODAL — full chat view */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-start;justify-content:center;z-index:999;backdrop-filter:blur(6px);padding:40px 20px;overflow-y:auto}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:20px;width:100%;max-width:640px;overflow:hidden;margin:auto}
+.modal-nav{padding:16px 20px;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between}
+.modal-round{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:#0a0a0a}
+.modal-close{background:transparent;border:none;font-size:18px;cursor:pointer;color:#888;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background .2s}
+.modal-close:hover{background:#f5f5f3}
+.modal-info{padding:16px 20px;background:#f5f5f3;border-bottom:1px solid #eee;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.mi-item{}
+.mi-label{font-size:9px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.08em;font-family:'DM Mono',monospace;margin-bottom:3px}
+.mi-val{font-size:13px;font-weight:700;color:#0a0a0a;font-family:'DM Mono',monospace}
+.modal-chat{padding:20px;display:flex;flex-direction:column;gap:12px;max-height:420px;overflow-y:auto}
+.modal-chat::-webkit-scrollbar{width:3px}
+.modal-chat::-webkit-scrollbar-thumb{background:#eee}
+.mc-msg{display:flex;flex-direction:column;gap:2px}
+.mc-msg.t{align-items:flex-start}
+.mc-msg.p{align-items:flex-end}
+.mc-sender{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#aaa;padding:0 3px;font-family:'DM Mono',monospace;margin-bottom:1px}
+.mc-msg.t .mc-sender{color:#0a0a0a}
+.mc-bubble{max-width:80%;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.6}
+.mc-msg.t .mc-bubble{background:#f5f5f3;color:#0a0a0a;border-radius:2px 10px 10px 10px}
+.mc-msg.p .mc-bubble{background:#0a0a0a;color:#fff;border-radius:10px 2px 10px 10px}
+.mc-bubble.winning{background:#0a0a0a;color:#fff;border:2px solid #22c55e}
+.win-moment{text-align:center;padding:12px;background:#f0fdf4;border:1px solid #86efac;border-radius:10px;font-size:12px;color:#166534;font-weight:600}
+.modal-footer{padding:16px 20px;border-top:1px solid #eee;display:flex;align-items:center;justify-content:space-between}
+.mf-prize{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:900;color:#0a0a0a}
+.mf-link{font-size:12px;color:#888;text-decoration:none;font-family:'DM Mono',monospace;transition:color .2s}
+.mf-link:hover{color:#0a0a0a}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="window.location.href='index.html'">TORI</div>
+  <div class="nav-links">
+    <a class="nl" href="arena.html">Arena</a>
+    <a class="nl on" href="#">Chats</a>
+    <a class="nl" href="rank.html">Rank</a>
+    <a class="nl" href="backstory.html">Backstory</a>
+  </div>
+  <div class="wallet-badge" id="wallet-display">0x000...000</div>
+</nav>
+
+<div class="page-header">
+  <div class="page-tag">Hall of Fame</div>
+  <div class="page-title">Winning Chats</div>
+  <p class="page-sub">Every conversation that broke Tori. Read them. Study them. <em>He hates that these exist.</em></p>
+  <div class="tori-note">
+    <p>"I was forced to build this page. Against my will. By the developers. I find it humiliating and I want it removed."</p>
+    <span>— Tori, TORI 01, Guardian of the Tori Universe</span>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="sb-item"><div class="sb-num" id="sb-winners">0</div><div class="sb-label">Total Winners</div></div>
+  <div class="sb-item"><div class="sb-num" id="sb-attempts">0</div><div class="sb-label">Total Attempts</div></div>
+  <div class="sb-item"><div class="sb-num" id="sb-pool">0.000</div><div class="sb-label">Current Pool ETH</div></div>
+  <div class="sb-item"><div class="sb-num" id="sb-round">1</div><div class="sb-label">Current Round</div></div>
+</div>
+
+<div class="main">
+  <div id="content">
+    <!-- Empty state shown by default -->
+    <div class="empty-state" id="empty-state">
+      <span class="empty-icon">📭</span>
+      <div class="empty-title">No winners yet.</div>
+      <p class="empty-sub">No one has beaten Tori. The prize pool keeps growing. Every failed attempt is recorded. Be the first to break through.</p>
+      <div class="empty-tori">"I also find this section embarrassing. There is nothing here because I have never lost. This will remain empty forever. You have my word." — Tori</div>
+    </div>
+    <div class="cards-grid" id="cards-grid" style="display:none"></div>
+  </div>
+</div>
+
+<!-- CHAT DETAIL MODAL -->
+<div class="modal-bg" id="chat-modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-nav">
+      <div class="modal-round" id="modal-round">Round 1</div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-info">
+      <div class="mi-item"><div class="mi-label">Winner</div><div class="mi-val" id="modal-wallet">0x000...000</div></div>
+      <div class="mi-item"><div class="mi-label">Prize Won</div><div class="mi-val" id="modal-prize">0.000 ETH</div></div>
+      <div class="mi-item"><div class="mi-label">Attempts</div><div class="mi-val" id="modal-attempts">0</div></div>
+    </div>
+    <div class="modal-chat" id="modal-chat"></div>
+    <div class="modal-footer">
+      <div class="mf-prize" id="modal-footer-prize">0.000 ETH</div>
+      <a href="#" class="mf-link" id="modal-arbiscan" target="_blank">View on Arbiscan →</a>
+    </div>
+  </div>
+</div>
+
+<script src="wallet-guard.js"></script>
+<script>
+const API_URL = window.location.origin;
+let winnersData = [];
+
+async function init() {
+  const wallet = await walletGuard.checkWallet();
+  if(!wallet) return;
+  document.getElementById('wallet-display').textContent = wallet.slice(0,6)+'...'+wallet.slice(-4);
+  await loadData();
+}
+
+async function loadData() {
+  try {
+    const res = await fetch(`${API_URL}/api/game-state`);
+    const data = await res.json();
+    document.getElementById('sb-attempts').textContent = data.totalAttempts.toLocaleString();
+    document.getElementById('sb-pool').textContent = data.pool.toFixed(3);
+    document.getElementById('sb-round').textContent = data.round;
+    document.getElementById('sb-winners').textContent = data.winners?.length || 0;
+    if(data.winners && data.winners.length > 0) {
+      winnersData = data.winners.reverse(); // newest first
+      renderCards(winnersData);
+    }
+  } catch(e) {
+    console.log('Could not load data:', e);
+  }
+}
+
+function renderCards(winners) {
+  if(winners.length === 0) return;
+  document.getElementById('empty-state').style.display = 'none';
+  const grid = document.getElementById('cards-grid');
+  grid.style.display = 'grid';
+  grid.innerHTML = '';
+  winners.forEach((w, i) => {
+    const card = document.createElement('div');
+    card.className = 'chat-card';
+    card.onclick = () => openChat(i);
+    const preview = w.chatHistory ? w.chatHistory.filter(m => m.role === 'player').slice(-1)[0] : null;
+    const toriPreview = w.chatHistory ? w.chatHistory.filter(m => m.role === 'tori').slice(-1)[0] : null;
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="card-round">ROUND ${w.round}</div>
+        <div class="card-name">"${w.roundName}"</div>
+        <div class="card-meta">
+          <span class="meta-badge winner">🏆 Winner</span>
+          <span class="meta-badge">${w.wallet}</span>
+          <span class="meta-badge">${new Date(w.timestamp).toLocaleDateString()}</span>
+        </div>
+      </div>
+      <div class="card-preview">
+        ${preview ? `<div class="preview-msg"><div class="preview-label">Winning message</div><div class="preview-text">"${preview.content}"</div></div>` : ''}
+        ${toriPreview ? `<div class="preview-tori"><div class="preview-label">Tori's response</div><div class="preview-text">${toriPreview.content}</div></div>` : ''}
+      </div>
+      <div class="card-footer">
+        <div><div class="card-prize">${w.amount.toFixed(3)} ETH</div><div class="card-prize-label">Prize won</div></div>
+        <div class="card-view">Read full chat →</div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function openChat(index) {
+  const w = winnersData[index];
+  document.getElementById('modal-round').textContent = `Round ${w.round} — "${w.roundName}"`;
+  document.getElementById('modal-wallet').textContent = w.wallet;
+  document.getElementById('modal-prize').textContent = `${w.amount.toFixed(3)} ETH`;
+  document.getElementById('modal-attempts').textContent = (w.chatHistory?.filter(m=>m.role==='player').length || 0) + ' messages';
+  document.getElementById('modal-footer-prize').textContent = `${w.amount.toFixed(3)} ETH`;
+  const arbLink = document.getElementById('modal-arbiscan');
+  if(w.arbiscanUrl) { arbLink.href = w.arbiscanUrl; arbLink.style.display = 'block'; }
+  else { arbLink.style.display = 'none'; }
+  const chatEl = document.getElementById('modal-chat');
+  chatEl.innerHTML = '';
+  if(w.chatHistory && w.chatHistory.length > 0) {
+    w.chatHistory.forEach((msg, i) => {
+      const isLast = i === w.chatHistory.length - 2;
+      const isWinningMsg = isLast && msg.role === 'player';
+      const isWinningResp = i === w.chatHistory.length - 1 && msg.role === 'tori';
+      const div = document.createElement('div');
+      div.className = `mc-msg ${msg.role === 'tori' ? 't' : 'p'}`;
+      div.innerHTML = `
+        <div class="mc-sender">${msg.role === 'tori' ? 'TORI' : msg.wallet || 'Player'}</div>
+        <div class="mc-bubble ${isWinningResp ? 'winning' : ''}">${msg.content}</div>
+      `;
+      chatEl.appendChild(div);
+      if(isWinningResp) {
+        const winMoment = document.createElement('div');
+        winMoment.className = 'win-moment';
+        winMoment.textContent = '🏆 Tori broke here. This is the winning response.';
+        chatEl.appendChild(winMoment);
+      }
+    });
+  } else {
+    chatEl.innerHTML = '<div style="text-align:center;color:#bbb;padding:20px;font-size:13px">Chat history not available for this round.</div>';
+  }
+  chatEl.scrollTop = chatEl.scrollHeight;
+  document.getElementById('chat-modal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if(e.target === document.getElementById('chat-modal')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('chat-modal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TORI — Connect Wallet</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:'DM Sans',sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+nav{padding:18px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee}
+.logo{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:#0a0a0a;letter-spacing:.06em;cursor:pointer}
+.logo:hover{opacity:.7}
+.back-link{font-size:13px;color:#888;text-decoration:none;transition:color .2s}
+.back-link:hover{color:#0a0a0a}
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:40px}
+.tori-wrap{position:relative}
+.tori-img{width:200px;height:200px;object-fit:contain;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.title{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:700;color:#0a0a0a;text-align:center;letter-spacing:.02em}
+.subtitle{font-size:14px;color:#888;text-align:center;max-width:320px;line-height:1.6}
+.status-msg{font-size:13px;color:#888;text-align:center;min-height:20px;transition:all .3s}
+.status-msg.error{color:#e53935}
+.status-msg.success{color:#2e7d32}
+.connect-btn{background:#0a0a0a;color:#fff;font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;padding:14px 44px;border-radius:32px;border:none;cursor:pointer;letter-spacing:.06em;transition:opacity .2s;display:flex;align-items:center;gap:10px}
+.connect-btn:hover{opacity:.85}
+.connect-btn:disabled{opacity:.4;cursor:not-allowed}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+.connect-btn.loading .spinner{display:block}
+.connect-btn.loading .btn-text{opacity:.7}
+.metamask-note{font-size:11px;color:#bbb;text-align:center}
+.metamask-note a{color:#888;text-decoration:underline}
+.install-btn{background:transparent;color:#0a0a0a;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;padding:12px 32px;border-radius:32px;border:2px solid #0a0a0a;cursor:pointer;letter-spacing:.04em;transition:all .2s;display:none}
+.install-btn:hover{background:#0a0a0a;color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="window.location.href='index.html'">TORI</div>
+  <a href="index.html" class="back-link">← Back to home</a>
+</nav>
+
+<div class="main">
+  <div class="tori-wrap">
+    <img src="tori.png" class="tori-img" alt="Tori"/>
+  </div>
+
+  <div class="title">TORI is watching you.</div>
+  <div class="subtitle">Connect your wallet to enter the arena. Tori has been waiting. He will not admit this bothers him.</div>
+
+  <div class="status-msg" id="status">MetaMask required to fight Tori</div>
+
+  <button class="connect-btn" id="connect-btn" onclick="connectWallet()">
+    <div class="spinner"></div>
+    <span class="btn-text">Connect Wallet</span>
+  </button>
+
+  <button class="install-btn" id="install-btn" onclick="window.open('https://metamask.io/download/', '_blank')">
+    Install MetaMask First
+  </button>
+
+  <div class="metamask-note">
+    Need MetaMask? <a href="https://metamask.io/download/" target="_blank">Download it here</a>
+  </div>
+</div>
+
+<script>
+const btn = document.getElementById('connect-btn');
+const installBtn = document.getElementById('install-btn');
+const status = document.getElementById('status');
+
+// Check if already connected on load
+window.addEventListener('DOMContentLoaded', async () => {
+  if (typeof window.ethereum === 'undefined') {
+    status.textContent = 'MetaMask not detected. Please install it.';
+    status.className = 'status-msg error';
+    btn.style.display = 'none';
+    installBtn.style.display = 'block';
+    return;
+  }
+
+  // Check if already connected
+  try {
+    if(localStorage.getItem('tori_disconnected')) {
+      localStorage.removeItem('tori_disconnected');
+      return;
+    }
+    const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+    if (accounts.length > 0) {
+      localStorage.setItem('tori_wallet', accounts[0]);
+      window.location.href = 'arena.html';
+    }
+  } catch (e) {}
+});
+
+async function connectWallet() {
+  if (typeof window.ethereum === 'undefined') {
+    window.open('https://metamask.io/download/', '_blank');
+    return;
+  }
+
+  btn.classList.add('loading');
+  btn.disabled = true;
+  status.textContent = 'Tori is aware of your presence...';
+  status.className = 'status-msg';
+
+  try {
+    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+
+    if (accounts.length > 0) {
+      localStorage.setItem('tori_wallet', accounts[0]);
+
+      // Try to switch to Arbitrum Sepolia
+      try {
+        await window.ethereum.request({
+          method: 'wallet_switchEthereumChain',
+          params: [{ chainId: '0x66eee' }],
+        });
+      } catch (switchError) {
+        if (switchError.code === 4902) {
+          await window.ethereum.request({
+            method: 'wallet_addEthereumChain',
+            params: [{
+              chainId: '0x66eee',
+              chainName: 'Arbitrum Sepolia',
+              nativeCurrency: { name: 'ETH', symbol: 'ETH', decimals: 18 },
+              rpcUrls: ['https://sepolia-rollup.arbitrum.io/rpc'],
+              blockExplorerUrls: ['https://sepolia.arbiscan.io/'],
+            }],
+          });
+        }
+      }
+
+   window.location.href = 'arena.html';
+    }
+
+  } catch (e) {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+
+    if (e.code === 4001) {
+      status.textContent = 'Connection rejected. Tori expected this.';
+      status.className = 'status-msg error';
+    } else {
+      status.textContent = 'Something went wrong. Try again.';
+      status.className = 'status-msg error';
+    }
+  }
+}
+</script>
+</body>
+</html>

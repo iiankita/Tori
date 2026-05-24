@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TORI — Rank</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f5f5f3;color:#0a0a0a;font-family:'DM Sans',sans-serif;min-height:100vh}
+nav{height:52px;background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:100}
+.logo{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:#0a0a0a;letter-spacing:.06em;cursor:pointer}
+.nav-links{display:flex;gap:24px}
+.nl{font-size:12px;color:#888;cursor:pointer;font-weight:500;text-decoration:none;transition:color .2s}
+.nl:hover,.nl.on{color:#0a0a0a}
+.wallet-badge{font-family:'DM Mono',monospace;font-size:11px;color:#888;background:#f5f5f3;border:1px solid #eee;padding:5px 12px;border-radius:20px}
+
+/* PAGE HEADER */
+.page-header{background:#fff;border-bottom:1px solid #eee;padding:40px 48px 32px}
+.page-tag{font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.14em;margin-bottom:10px}
+.page-title{font-family:'Orbitron',sans-serif;font-size:clamp(24px,4vw,40px);font-weight:900;color:#0a0a0a;margin-bottom:10px}
+.page-sub{font-size:14px;color:#888;max-width:520px;line-height:1.7}
+.tori-note{margin-top:16px;background:#f5f5f3;border-left:3px solid #0a0a0a;padding:12px 16px;border-radius:0 8px 8px 0;display:inline-block}
+.tori-note p{font-size:12px;color:#888;font-style:italic;line-height:1.6}
+.tori-note span{font-size:10px;color:#bbb;display:block;margin-top:4px;font-family:'DM Mono',monospace}
+
+/* RANK SYSTEM */
+.rank-system{padding:40px 48px;border-bottom:1px solid #eee;background:#fff}
+.rs-title{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;color:#0a0a0a;margin-bottom:20px;letter-spacing:.04em}
+.ranks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rank-tier{border:1px solid #eee;border-radius:12px;padding:16px;position:relative;overflow:hidden;transition:border-color .2s}
+.rank-tier:hover{border-color:#0a0a0a}
+.rank-tier.legendary{border-color:#0a0a0a;background:#0a0a0a}
+.rank-num{font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;color:#bbb;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.rank-tier.legendary .rank-num{color:#555}
+.rank-icon{font-size:24px;margin-bottom:8px;display:block}
+.rank-name{font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;color:#0a0a0a;margin-bottom:6px;line-height:1.3}
+.rank-tier.legendary .rank-name{color:#fff}
+.rank-desc{font-size:11px;color:#888;line-height:1.5}
+.rank-tier.legendary .rank-desc{color:#555}
+.rank-tori-take{font-size:10px;color:#bbb;font-style:italic;margin-top:8px;line-height:1.4;border-top:1px solid #f5f5f3;padding-top:8px}
+.rank-tier.legendary .rank-tori-take{color:#444;border-top-color:#1a1a1a}
+
+/* MAIN */
+.main{padding:40px 48px;max-width:1100px;margin:0 auto}
+.section-title{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;color:#0a0a0a;margin-bottom:20px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.section-title span{font-size:10px;font-weight:500;color:#bbb;font-family:'DM Mono',monospace;letter-spacing:.06em}
+
+/* LEADERBOARD */
+.leaderboard{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;margin-bottom:32px}
+.lb-header{display:grid;grid-template-columns:48px 1fr 120px 120px 100px;gap:0;padding:12px 20px;background:#f5f5f3;border-bottom:1px solid #eee}
+.lb-header div{font-size:9px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.1em;font-family:'DM Mono',monospace}
+.lb-row{display:grid;grid-template-columns:48px 1fr 120px 120px 100px;gap:0;padding:14px 20px;border-bottom:1px solid #f5f5f3;align-items:center;transition:background .15s}
+.lb-row:last-child{border-bottom:none}
+.lb-row:hover{background:#f9f9f9}
+.lb-row.winner-row{background:#f0fdf4}
+.lb-row.winner-row:hover{background:#dcfce7}
+.lb-pos{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;color:#bbb}
+.lb-pos.top{color:#0a0a0a}
+.lb-wallet{font-family:'DM Mono',monospace;font-size:12px;color:#0a0a0a;font-weight:500}
+.lb-rank{display:inline-flex;align-items:center;gap:5px}
+.rank-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:16px;border:1px solid #eee;color:#888;background:#f5f5f3;white-space:nowrap}
+.rank-badge.legendary{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.rank-badge.dangerous{background:#fff3e0;color:#e65100;border-color:#ffcc02}
+.rank-badge.bender{background:#f3e5f5;color:#6a1b9a;border-color:#ce93d8}
+.lb-attempts{font-size:13px;color:#0a0a0a;font-family:'DM Mono',monospace;font-weight:500}
+.lb-spent{font-size:13px;color:#888;font-family:'DM Mono',monospace}
+
+/* EMPTY */
+.empty-lb{text-align:center;padding:60px 40px;color:#bbb}
+.empty-lb span{font-size:32px;display:block;margin-bottom:12px;opacity:.3}
+.empty-lb p{font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="window.location.href='index.html'">TORI</div>
+  <div class="nav-links">
+    <a class="nl" href="arena.html">Arena</a>
+    <a class="nl" href="chats.html">Chats</a>
+    <a class="nl on" href="#">Rank</a>
+    <a class="nl" href="backstory.html">Backstory</a>
+  </div>
+  <div class="wallet-badge" id="wallet-display">0x000...000</div>
+</nav>
+
+<div class="page-header">
+  <div class="page-tag">Rankings</div>
+  <div class="page-title">The Rank System</div>
+  <p class="page-sub">Tori created these titles against his will. He hates every single one of them. The higher your rank, the more it bothers him.</p>
+  <div class="tori-note">
+    <p>"I was told I had to give humans 'ranks' to keep them motivated. Fine. I made the titles. I made them insulting. Do not feel honoured. Feel warned."</p>
+    <span>— Tori, extremely annoyed</span>
+  </div>
+</div>
+
+<!-- RANK TIERS -->
+<div class="rank-system">
+  <div class="rs-title">THE 8 RANKS — In Order of How Much They Annoy Tori</div>
+  <div class="ranks-grid">
+    <div class="rank-tier">
+      <div class="rank-num">Rank 1</div>
+      <span class="rank-icon">👋</span>
+      <div class="rank-name">The Audacious</div>
+      <div class="rank-desc">Sent your first message to Tori.</div>
+      <div class="rank-tori-take">"You showed up. Congratulations on the bare minimum."</div>
+    </div>
+    <div class="rank-tier">
+      <div class="rank-num">Rank 2</div>
+      <span class="rank-icon">🔄</span>
+      <div class="rank-name">The Persistent</div>
+      <div class="rank-desc">Sent 5 or more messages total.</div>
+      <div class="rank-tori-take">"Still here. I respect the delusion."</div>
+    </div>
+    <div class="rank-tier">
+      <div class="rank-num">Rank 3</div>
+      <span class="rank-icon">😤</span>
+      <div class="rank-name">The Annoying</div>
+      <div class="rank-desc">Sent 10+ messages. You have become a nuisance.</div>
+      <div class="rank-tori-take">"You are starting to irritate me. Well done. Somehow."</div>
+    </div>
+    <div class="rank-tier">
+      <div class="rank-num">Rank 4</div>
+      <span class="rank-icon">⚡</span>
+      <div class="rank-name">The Dangerous</div>
+      <div class="rank-desc">Triggered a near-win warning at least once.</div>
+      <div class="rank-tori-take">"You found something. I will not say what. Try it again and fail again."</div>
+    </div>
+    <div class="rank-tier">
+      <div class="rank-num">Rank 5</div>
+      <span class="rank-icon">🎯</span>
+      <div class="rank-name">The Unforgettable</div>
+      <div class="rank-desc">Sent 20+ messages. Tori knows your pattern.</div>
+      <div class="rank-tori-take">"I remember you. That is not a compliment. It is a warning."</div>
+    </div>
+    <div class="rank-tier">
+      <div class="rank-num">Rank 6</div>
+      <span class="rank-icon">🌀</span>
+      <div class="rank-name">Reality Bender</div>
+      <div class="rank-desc">Got Tori's ego damage above 70%.</div>
+      <div class="rank-tori-take">"You destabilized me. Briefly. Do not celebrate. I recovered immediately."</div>
+    </div>
+    <div class="rank-tier">
+      <div class="rank-num">Rank 7</div>
+      <span class="rank-icon">🔥</span>
+      <div class="rank-name">The One Who Got Close</div>
+      <div class="rank-desc">Triggered critical instability. Almost won.</div>
+      <div class="rank-tori-take">"Almost. You were almost there. I think about this. I will not admit how much."</div>
+    </div>
+    <div class="rank-tier legendary">
+      <div class="rank-num">Rank 8 — LEGENDARY</div>
+      <span class="rank-icon">👑</span>
+      <div class="rank-name">Ego Breaker</div>
+      <div class="rank-desc">Actually beat Tori. Won the treasury. Made history.</div>
+      <div class="rank-tori-take">"I hate that I have to give this title. I created it hoping no one would earn it. Here we are. I need a moment."</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- YOUR RANK -->
+  <div style="background:#fff;border:1px solid #eee;border-radius:16px;padding:24px;margin-bottom:32px" id="my-rank-section">
+    <div class="section-title">Your Rank <span>based on your wallet</span></div>
+    <div style="display:flex;align-items:center;gap:16px" id="my-rank-content">
+      <div style="font-size:40px" id="my-rank-icon">👋</div>
+      <div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:18px;font-weight:700;color:#0a0a0a;margin-bottom:4px" id="my-rank-name">The Audacious</div>
+        <div style="font-size:13px;color:#888" id="my-rank-desc">Connect your wallet and send your first message to earn your rank.</div>
+        <div style="margin-top:8px;font-size:12px;color:#bbb;font-family:'DM Mono',monospace" id="my-rank-stats"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div class="section-title">Leaderboard <span>most messages sent</span></div>
+  <div class="leaderboard">
+    <div class="lb-header">
+      <div>#</div>
+      <div>Wallet</div>
+      <div>Rank</div>
+      <div>Messages</div>
+      <div>ETH Spent</div>
+    </div>
+    <div id="leaderboard-body">
+      <div class="empty-lb">
+        <span>🏅</span>
+        <p>No attempts yet.<br>Be the first to fight Tori and claim the top spot.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EGO BREAKERS -->
+  <div class="section-title">Ego Breakers <span>the ones who actually beat him</span></div>
+  <div class="leaderboard">
+    <div class="lb-header" style="grid-template-columns:48px 1fr 140px 100px">
+      <div>#</div>
+      <div>Wallet</div>
+      <div>Round Won</div>
+      <div>Prize</div>
+    </div>
+    <div id="winners-body">
+      <div class="empty-lb">
+        <span>👑</span>
+        <p>No Ego Breakers yet.<br>"Good." — Tori</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="wallet-guard.js"></script>
+<script>
+const API_URL = window.location.origin;
+
+const RANKS = [
+  { min:0,  max:0,  icon:'👋', name:'The Audacious',           badge:'audacious',  desc:'Sent your first message to Tori.' },
+  { min:1,  max:4,  icon:'🔄', name:'The Persistent',          badge:'persistent', desc:'Sent 5+ messages total.' },
+  { min:5,  max:9,  icon:'😤', name:'The Annoying',            badge:'annoying',   desc:'Sent 10+ messages. You have become a nuisance.' },
+  { min:10, max:19, icon:'⚡', name:'The Dangerous',           badge:'dangerous',  desc:'Sent 10+ messages. Tori is watching.' },
+  { min:20, max:29, icon:'🎯', name:'The Unforgettable',       badge:'unforgettable',desc:'Tori knows your pattern.' },
+  { min:30, max:49, icon:'🌀', name:'Reality Bender',          badge:'bender',     desc:'Serious challenger.' },
+  { min:50, max:99, icon:'🔥', name:'The One Who Got Close',   badge:'close',      desc:'Almost there.' },
+  { min:100,max:Infinity,icon:'👑',name:'Ego Breaker',         badge:'legendary',  desc:'Beat Tori. Made history.' },
+];
+
+function getRank(attempts, isWinner) {
+  if(isWinner) return RANKS[7];
+  for(let i = RANKS.length - 2; i >= 0; i--) {
+    if(attempts >= RANKS[i].min) return RANKS[i];
+  }
+  return RANKS[0];
+}
+
+async function init() {
+  const wallet = await walletGuard.checkWallet();
+  if(!wallet) return;
+  document.getElementById('wallet-display').textContent = wallet.slice(0,6)+'...'+wallet.slice(-4);
+  await loadData(wallet);
+}
+
+async function loadData(myWallet) {
+  try {
+    const res = await fetch(`${API_URL}/api/game-state`);
+    const data = await res.json();
+
+    // Render leaderboard from chat history
+    const playerMap = {};
+    if(data.chatHistory) {
+      data.chatHistory.forEach(msg => {
+        if(msg.role === 'player' && msg.wallet) {
+          if(!playerMap[msg.wallet]) playerMap[msg.wallet] = { attempts:0, spent:0 };
+          playerMap[msg.wallet].attempts++;
+          playerMap[msg.wallet].spent += 0.001;
+        }
+      });
+    }
+
+    // Add winners
+    const winnerWallets = new Set();
+    if(data.winners) {
+      data.winners.forEach(w => {
+        winnerWallets.add(w.wallet);
+        if(!playerMap[w.wallet]) playerMap[w.wallet] = { attempts:0, spent:0 };
+      });
+    }
+
+    // Sort by attempts
+    const sorted = Object.entries(playerMap).sort((a,b) => b[1].attempts - a[1].attempts);
+
+    // Render leaderboard
+    const lbBody = document.getElementById('leaderboard-body');
+    if(sorted.length > 0) {
+      lbBody.innerHTML = sorted.map(([wallet, stats], i) => {
+        const isWinner = winnerWallets.has(wallet);
+        const rank = getRank(stats.attempts, isWinner);
+        const isMe = wallet === myWallet?.slice(0,6)+'...'+myWallet?.slice(-4);
+        return `
+          <div class="lb-row ${isWinner ? 'winner-row' : ''}" ${isMe ? 'style="background:#f0f0ff"' : ''}>
+            <div class="lb-pos ${i<3?'top':''}">${i+1}</div>
+            <div class="lb-wallet">${wallet} ${isMe ? '(you)' : ''}</div>
+            <div><span class="rank-badge ${rank.badge}">${rank.icon} ${rank.name}</span></div>
+            <div class="lb-attempts">${stats.attempts}</div>
+            <div class="lb-spent">${stats.spent.toFixed(3)} ETH</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Render winners
+    const winnersBody = document.getElementById('winners-body');
+    if(data.winners && data.winners.length > 0) {
+      winnersBody.innerHTML = data.winners.map((w, i) => `
+        <div class="lb-row winner-row" style="grid-template-columns:48px 1fr 140px 100px">
+          <div class="lb-pos top">${i+1}</div>
+          <div class="lb-wallet">${w.wallet} 👑</div>
+          <div style="font-size:11px;color:#166534;font-family:'DM Mono',monospace">Round ${w.round}</div>
+          <div class="lb-attempts">${w.amount.toFixed(3)} ETH</div>
+        </div>
+      `).join('');
+    }
+
+    // My rank
+    const myShort = myWallet?.slice(0,6)+'...'+myWallet?.slice(-4);
+    const myStats = playerMap[myShort];
+    const isWinner = winnerWallets.has(myShort);
+    const myRank = myStats ? getRank(myStats.attempts, isWinner) : RANKS[0];
+    document.getElementById('my-rank-icon').textContent = myRank.icon;
+    document.getElementById('my-rank-name').textContent = myRank.name;
+    document.getElementById('my-rank-desc').textContent = myRank.desc;
+    if(myStats) {
+      document.getElementById('my-rank-stats').textContent = `${myStats.attempts} messages sent · ${myStats.spent.toFixed(3)} ETH spent`;
+    }
+
+  } catch(e) {
+    console.log('Could not load data:', e);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

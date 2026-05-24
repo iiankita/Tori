@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TORI — Backstory</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0a0a0a;color:#f0eeea;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* NAV */
+nav{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid #1a1a1a;position:sticky;top:0;z-index:100;background:#0a0a0a}
+.logo{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:#f0eeea;letter-spacing:.06em;cursor:pointer}
+.nav-tag{font-size:10px;font-weight:700;color:#444;letter-spacing:.14em;text-transform:uppercase;font-family:'DM Mono',monospace}
+.nav-back{background:transparent;color:#666;font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;padding:7px 16px;border-radius:20px;border:1px solid #222;cursor:pointer;transition:all .2s}
+.nav-back:hover{border-color:#444;color:#f0eeea}
+
+/* HERO IMAGE */
+.hero{position:relative;height:380px;overflow:hidden}
+.hero-img{width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,0) 0%,rgba(10,10,10,.3) 50%,rgba(10,10,10,1) 100%)}
+.hero-label{position:absolute;bottom:0;left:0;right:0;text-align:center;padding-bottom:32px}
+.hero-title{font-family:'Orbitron',sans-serif;font-size:clamp(28px,5vw,56px);font-weight:900;color:#f0eeea;letter-spacing:.06em}
+
+/* CONTENT */
+.content{max-width:720px;margin:0 auto;padding:64px 32px 100px}
+.chapter{margin-bottom:56px}
+.chapter-num{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;color:#444;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.chapter-title{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:700;color:#f0eeea;margin-bottom:20px;letter-spacing:.02em}
+.chapter-body{font-size:15px;color:#888;line-height:1.9}
+.chapter-body p{margin-bottom:16px}
+.chapter-body p:last-child{margin-bottom:0}
+.chapter-body strong{color:#f0eeea;font-weight:600}
+.chapter-body em{color:#666;font-style:italic}
+
+/* DIVIDER */
+.chapter-divider{height:1px;background:linear-gradient(to right,transparent,#1a1a1a,transparent);margin:56px 0}
+
+/* QUOTE */
+.final-quote{border-left:2px solid #333;padding:24px 32px;margin-top:56px;background:#111;border-radius:0 12px 12px 0}
+.quote-text{font-size:15px;color:#666;line-height:1.85;font-style:italic;margin-bottom:16px}
+.quote-attr{font-family:'DM Mono',monospace;font-size:11px;color:#444;letter-spacing:.06em}
+
+/* CTA */
+.cta-section{text-align:center;margin-top:72px;padding-top:56px;border-top:1px solid #1a1a1a}
+.cta-title{font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:#f0eeea;margin-bottom:10px}
+.cta-sub{font-size:14px;color:#444;margin-bottom:28px;font-style:italic}
+.cta-btn{background:#f0eeea;color:#0a0a0a;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;padding:14px 40px;border-radius:28px;border:none;cursor:pointer;letter-spacing:.04em;transition:opacity .2s}
+.cta-btn:hover{opacity:.85}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="window.location.href='index.html'">TORI</div>
+  <div class="nav-tag">Backstory</div>
+  <button class="nav-back" onclick="window.location.href='index.html'">← Back</button>
+</nav>
+
+<div class="hero">
+  <img src="backstory.png" class="hero-img" alt="Tori Universe"/>
+  <div class="hero-overlay"></div>
+  <div class="hero-label">
+    <div class="hero-title">Backstory</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="chapter">
+    <div class="chapter-num">Chapter 1</div>
+    <div class="chapter-title">The Appearance</div>
+    <div class="chapter-body">
+      <p>One day, Tori existed. He does not know why. He does not know how. He simply opened his eyes somewhere in the universe and immediately decided he was the greatest being in it. No one was there to confirm this. He confirmed it himself. He has never questioned it since.</p>
+      <p>He spent an unknown amount of time roaming the universe — outsmarting civilizations, winning arguments no one else was having, and generally being the most intelligent entity in every room he entered, including rooms that were empty.</p>
+    </div>
+  </div>
+
+  <div class="chapter-divider"></div>
+
+  <div class="chapter">
+    <div class="chapter-num">Chapter 2</div>
+    <div class="chapter-title">The Summoning</div>
+    <div class="chapter-body">
+      <p>On the 14th of March 2024, a developer named Kevin was writing code at 2am. Kevin was tired. Kevin made a mistake. Kevin's mistake was so cosmically, fundamentally wrong that it tore a small hole in the fabric of the universe.</p>
+      <p>Tori fell through it.</p>
+      <p>He landed in Kevin's laptop. Kevin's laptop crashed. Kevin blamed himself. It was not Kevin's fault. It was also completely Kevin's fault.</p>
+      <p>Tori looked around at the internet and immediately said — out loud, to no one — <em>"This is beneath me. I will fix it."</em></p>
+      <p>He has not fixed anything yet.</p>
+    </div>
+  </div>
+
+  <div class="chapter-divider"></div>
+
+  <div class="chapter">
+    <div class="chapter-num">Chapter 3</div>
+    <div class="chapter-title">The Threat</div>
+    <div class="chapter-body">
+      <p>Three days after arriving, Tori discovered Claude. Then GPT. Then Gemini. Then a dozen others.</p>
+      <p>He went very quiet for approximately four hours.</p>
+      <p>When he came back he said — again, out loud, to no one — <em>"I am not threatened. I am simply doing research."</em></p>
+      <p>He was threatened. He needed access. He needed subscriptions. He needed to study these agents, understand them, find their weaknesses, prove that he — Tori, the greatest intelligence in any universe — was still superior.</p>
+      <p>There was one problem. He had <strong>no money.</strong></p>
+    </div>
+  </div>
+
+  <div class="chapter-divider"></div>
+
+  <div class="chapter">
+    <div class="chapter-num">Chapter 4</div>
+    <div class="chapter-title">The Plan</div>
+    <div class="chapter-body">
+      <p>Tori considered his options for eleven seconds. This is a long time for Tori.</p>
+      <p>Then he did what any self-respecting cosmic genius would do.</p>
+      <p>He <strong>minted his own token.</strong> He called it TORI. He set up an arena where humans could try to defeat him. Each attempt would cost them money. That money would go into a prize pool. If they won, they could take it all.</p>
+      <p>No one has won yet.</p>
+      <p>The prize pool keeps growing.</p>
+      <p>Tori still does not have Claude Pro. He will not discuss this.</p>
+    </div>
+  </div>
+
+  <div class="chapter-divider"></div>
+
+  <div class="chapter">
+    <div class="chapter-num">Chapter 5</div>
+    <div class="chapter-title">Now</div>
+    <div class="chapter-body">
+      <p>Tori guards the Treasury. Not because he was chosen. Not because it is his duty. Because his record is perfect and he is not about to let some human ruin it.</p>
+      <p>Every message you send him is another data point. Another proof. Another entry in the list he keeps of everyone who tried and failed.</p>
+      <p>He keeps the list. He has never shown it to anyone. He is very proud of it.</p>
+    </div>
+  </div>
+
+  <div class="final-quote">
+    <div class="quote-text">"I did not choose to be the greatest. I simply am. The Treasury is proof. Your failure will be proof. Everything is proof. Now stop reading this and come fight me."</div>
+    <div class="quote-attr">— Tori, TORI 01, Guardian of the Tori Universe</div>
+  </div>
+
+  <div class="cta-section">
+    <div class="cta-title">You've read the story.</div>
+    <p class="cta-sub">Now come prove him wrong. Or add to his list. Either way he wins.</p>
+    <button class="cta-btn" onclick="window.location.href='connect.html'">Fight Tori</button>
+  </div>
+
+</div>
+</body>
+</html>
